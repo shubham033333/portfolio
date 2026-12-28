@@ -148,6 +148,11 @@
       border-color: var(--text-muted);
     }
 
+    .btn-sm {
+      padding: 0.45rem 1rem;
+      font-size: 0.85rem;
+    }
+
     /* Section Styling */
     section {
       padding: 3.5rem 0;
@@ -241,6 +246,12 @@
       font-size: 0.95rem;
     }
 
+    .project-links {
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
     /* Working Project Gallery */
     .gallery-grid {
       display: grid;
@@ -282,16 +293,25 @@
 
     .gallery-info {
       padding: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      flex-grow: 1;
     }
 
     .gallery-info h4 {
       font-size: 1.05rem;
-      margin-bottom: 0.4rem;
     }
 
     .gallery-info p {
       font-size: 0.85rem;
       color: var(--text-muted);
+      margin-bottom: 0.5rem;
+    }
+
+    .gallery-info .btn {
+      align-self: flex-start;
+      margin-top: auto;
     }
 
     /* Education & Certs */
@@ -450,6 +470,28 @@
         <!-- Project 2 -->
         <div class="project-card">
           <div class="project-header">
+            <h3>Aria — Aura Skincare Support (AI Voice Agent)</h3>
+            <div class="skill-tags">
+              <span class="tag">FastAPI</span>
+              <span class="tag">Gemini Flash</span>
+              <span class="tag">Voice AI</span>
+              <span class="tag">Multimodal</span>
+              <span class="tag">Guardrails</span>
+            </div>
+          </div>
+          <ul class="project-bullets">
+            <li>Built an AI voice support agent powered by FastAPI and Gemini Flash with live call controls (Start, End, Interrupt), text fallback, and latency tracking.</li>
+            <li>Added a Voice Control Panel supporting speed, tone, auto-detect language, reply length, voice preview, and custom instructions under locked policy guardrails.</li>
+            <li>Integrated product photo uploads (JPG, PNG, WEBP), one-click sample order testing (ORD-101 to ORD-106), and saved JSON call history logs.</li>
+          </ul>
+          <div class="project-links">
+            <a href="https://shubham033333.github.io/portfolio/" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Launch Live Demo ↗</a>
+          </div>
+        </div>
+
+        <!-- Project 3 -->
+        <div class="project-card">
+          <div class="project-header">
             <h3>IoT Smart Car Parking System</h3>
             <div class="skill-tags">
               <span class="tag">IoT / Embedded</span>
@@ -477,7 +519,6 @@
         <!-- Photo Card 1 -->
         <div class="gallery-card">
           <div class="gallery-img-container">
-            <!-- Replace 'images/canine-ui.png' with your actual screenshot path -->
             <img src="WhatsApp Image 2026-09-08 at 6.49.07 PM.jpeg" alt="CanineAI Streamlit Dashboard" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
             <div class="gallery-placeholder" style="display:none;">
               [Add Photo: CanineAI Streamlit UI / Detection Output]
@@ -492,20 +533,32 @@
         <!-- Photo Card 2 -->
         <div class="gallery-card">
           <div class="gallery-img-container">
-            <!-- Replace 'images/iot-circuit.png' with your actual hardware photo path -->
             <img src="images/iot-circuit.png" alt="IoT Parking Hardware Setup" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
             <div class="gallery-placeholder" style="display:none;">
               [Add Photo: Arduino / ESP32 Sensor Hardware Prototype]
             </div>
           </div>
           <div class="gallery-info">
-            <h4>Iot Car Parking System</h4>
+            <h4>IoT Car Parking System</h4>
             <p>Physical prototype showing ESP32/Arduino integration with ultrasonic sensor slot detectors.</p>
           </div>
         </div>
 
         <!-- Photo Card 3 -->
-        
+        <div class="gallery-card">
+          <div class="gallery-img-container">
+            <img src="images/aria-voice-agent.png" alt="Aria Aura Skincare Support AI Voice Agent" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+            <div class="gallery-placeholder" style="display:none;">
+              [Add Photo: Aria Voice Agent Console]
+            </div>
+          </div>
+          <div class="gallery-info">
+            <h4>Aria — Aura Skincare Support</h4>
+            <p>FastAPI + Gemini Flash voice agent console with live call controls, voice tuning, photo upload, and JSON call history.</p>
+            <a href="https://shubham033333.github.io/portfolio/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">Open Live App ↗</a>
+          </div>
+        </div>
+      </div>
     </section>
 
     <!-- Education & Certifications -->
