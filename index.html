@@ -6,22 +6,27 @@
   <title>Shubham Ramsagar Yadav | AI/ML Engineer Portfolio</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #0a0f1c;
-      --bg-elev: #11182c;
-      --card-bg: rgba(17, 24, 44, 0.78);
+      --bg: #060a13;
+      --bg-elev: #0c1322;
+      --card-bg: rgba(13, 20, 36, 0.82);
       --card-border: rgba(148, 163, 184, 0.14);
-      --card-hover: rgba(45, 212, 191, 0.45);
-      --primary: #14b8a6;      /* Teal */
-      --secondary: #6366f1;    /* Indigo */
-      --accent-soft: #5eead4;
+      --card-hover: rgba(16, 185, 129, 0.48);
+      --emerald: #10b981;
+      --emerald-soft: #6ee7b7;
+      --violet: #8b5cf6;
+      --violet-soft: #c4b5fd;
+      --amber: #f59e0b;
       --text: #f1f5f9;
       --text-muted: #94a3b8;
-      --tag-bg: rgba(20, 184, 166, 0.11);
-      --tag-text: #99f6e4;
-      --grad: linear-gradient(135deg, #14b8a6 0%, #6366f1 100%);
+      --tag-bg: rgba(16, 185, 129, 0.11);
+      --tag-text: #a7f3d0;
+      --grad: linear-gradient(135deg, #10b981 0%, #06b6d4 50%, #8b5cf6 100%);
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
     }
 
     * {
@@ -41,25 +46,70 @@
       line-height: 1.65;
       overflow-x: hidden;
       background-image:
-        radial-gradient(circle at 12% 8%, rgba(20, 184, 166, 0.13), transparent 36%),
-        radial-gradient(circle at 88% 20%, rgba(99, 102, 241, 0.14), transparent 38%),
-        radial-gradient(circle at 50% 90%, rgba(20, 184, 166, 0.06), transparent 45%);
+        radial-gradient(circle at 12% 8%, rgba(16, 185, 129, 0.14), transparent 36%),
+        radial-gradient(circle at 88% 18%, rgba(139, 92, 246, 0.15), transparent 38%),
+        radial-gradient(circle at 52% 92%, rgba(6, 182, 212, 0.08), transparent 45%);
+    }
+
+    /* Scroll Progress Bar */
+    .scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      background: var(--grad);
+      z-index: 250;
+      transition: width 0.08s linear;
+    }
+
+    /* Ambient Floating Orbs */
+    .ambient-orb {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(90px);
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.35;
+      animation: orbFloat 12s ease-in-out infinite alternate;
+    }
+
+    .orb-1 {
+      width: 340px;
+      height: 340px;
+      top: 8%;
+      left: -110px;
+      background: rgba(16, 185, 129, 0.25);
+    }
+
+    .orb-2 {
+      width: 380px;
+      height: 380px;
+      top: 42%;
+      right: -130px;
+      background: rgba(139, 92, 246, 0.24);
+      animation-delay: -5s;
+    }
+
+    @keyframes orbFloat {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(28px, -24px) scale(1.08); }
     }
 
     /* Navigation */
     .nav-wrapper {
       position: sticky;
       top: 0;
-      z-index: 100;
-      background: rgba(10, 15, 28, 0.84);
-      backdrop-filter: blur(14px);
+      z-index: 120;
+      background: rgba(6, 10, 19, 0.85);
+      backdrop-filter: blur(16px);
       border-bottom: 1px solid var(--card-border);
     }
 
     nav {
-      max-width: 1150px;
+      max-width: 1180px;
       margin: 0 auto;
-      padding: 1rem 1.5rem;
+      padding: 0.95rem 1.5rem;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -90,8 +140,8 @@
       text-decoration: none;
       font-size: 0.92rem;
       font-weight: 500;
-      transition: color 0.2s;
       position: relative;
+      transition: color 0.2s;
     }
 
     .nav-links a:hover,
@@ -112,7 +162,7 @@
 
     .menu-toggle {
       display: none;
-      background: none;
+      background: var(--bg-elev);
       border: 1px solid var(--card-border);
       color: var(--text);
       padding: 0.35rem 0.65rem;
@@ -122,14 +172,16 @@
     }
 
     .container {
-      max-width: 1100px;
+      position: relative;
+      z-index: 1;
+      max-width: 1120px;
       margin: 0 auto;
       padding: 2rem 1.5rem;
     }
 
     /* Hero */
     .hero {
-      padding: 4.75rem 0 3.25rem;
+      padding: 4.8rem 0 3.2rem;
       display: flex;
       flex-direction: column;
       gap: 1.2rem;
@@ -138,12 +190,12 @@
     .hero-badge {
       display: inline-flex;
       align-items: center;
-      gap: 0.5rem;
+      gap: 0.55rem;
       align-self: flex-start;
-      background: rgba(20, 184, 166, 0.12);
-      color: var(--accent-soft);
-      border: 1px solid rgba(94, 234, 212, 0.3);
-      padding: 0.38rem 0.9rem;
+      background: rgba(16, 185, 129, 0.12);
+      color: var(--emerald-soft);
+      border: 1px solid rgba(110, 231, 183, 0.3);
+      padding: 0.4rem 0.95rem;
       border-radius: 9999px;
       font-size: 0.84rem;
       font-weight: 500;
@@ -153,41 +205,42 @@
       width: 8px;
       height: 8px;
       border-radius: 50%;
-      background: var(--primary);
+      background: var(--emerald);
       animation: pulse 2s infinite;
     }
 
     @keyframes pulse {
-      0% { box-shadow: 0 0 0 0 rgba(20, 184, 166, 0.7); }
-      70% { box-shadow: 0 0 0 8px rgba(20, 184, 166, 0); }
-      100% { box-shadow: 0 0 0 0 rgba(20, 184, 166, 0); }
+      0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.75); }
+      70% { box-shadow: 0 0 0 9px rgba(16, 185, 129, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
     }
 
     .hero h1 {
-      font-size: clamp(2.2rem, 5vw, 3.2rem);
+      font-size: clamp(2.25rem, 5vw, 3.35rem);
       font-weight: 800;
-      line-height: 1.15;
+      line-height: 1.12;
       letter-spacing: -0.03em;
-      background: linear-gradient(135deg, #ffffff 35%, #99f6e4 75%, #a5b4fc 100%);
+      background: linear-gradient(135deg, #ffffff 30%, #a7f3d0 70%, #c4b5fd 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
 
     .hero-role {
-      font-size: 1.12rem;
-      color: var(--accent-soft);
-      font-weight: 600;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 1.05rem;
+      color: var(--emerald-soft);
+      font-weight: 500;
       min-height: 1.75rem;
     }
 
     .cursor {
       display: inline-block;
       width: 2px;
-      height: 1.1em;
-      background: var(--primary);
+      height: 1.05em;
+      background: var(--emerald);
       vertical-align: text-bottom;
-      animation: blink 0.8s step-end infinite;
-      margin-left: 2px;
+      animation: blink 0.85s step-end infinite;
+      margin-left: 3px;
     }
 
     @keyframes blink {
@@ -195,9 +248,9 @@
     }
 
     .hero p {
-      font-size: 1.04rem;
+      font-size: 1.05rem;
       color: var(--text-muted);
-      max-width: 730px;
+      max-width: 740px;
     }
 
     .hero-actions {
@@ -210,30 +263,26 @@
     .btn {
       display: inline-flex;
       align-items: center;
-      gap: 0.4rem;
-      padding: 0.66rem 1.28rem;
-      border-radius: 8px;
+      gap: 0.45rem;
+      padding: 0.68rem 1.32rem;
+      border-radius: var(--radius-sm);
       font-weight: 500;
       font-size: 0.94rem;
       text-decoration: none;
       cursor: pointer;
       border: none;
-      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
     }
 
-    .btn:hover {
-      transform: translateY(-2px);
-    }
+    .btn:hover { transform: translateY(-2px); }
 
     .btn-primary {
       background: var(--grad);
       color: #fff;
-      box-shadow: 0 8px 22px rgba(20, 184, 166, 0.22);
+      box-shadow: 0 10px 24px rgba(16, 185, 129, 0.22);
     }
 
-    .btn-primary:hover {
-      box-shadow: 0 12px 28px rgba(99, 102, 241, 0.35);
-    }
+    .btn-primary:hover { box-shadow: 0 14px 30px rgba(139, 92, 246, 0.34); }
 
     .btn-secondary {
       background: var(--card-bg);
@@ -241,19 +290,14 @@
       border: 1px solid var(--card-border);
     }
 
-    .btn-secondary:hover {
-      border-color: var(--card-hover);
-    }
+    .btn-secondary:hover { border-color: var(--card-hover); }
 
-    .btn-sm {
-      padding: 0.45rem 0.95rem;
-      font-size: 0.84rem;
-    }
+    .btn-sm { padding: 0.46rem 0.98rem; font-size: 0.84rem; }
 
     /* Stats */
     .stats-strip {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
       gap: 1rem;
       margin-top: 1.8rem;
     }
@@ -261,30 +305,34 @@
     .stat-box {
       background: var(--card-bg);
       border: 1px solid var(--card-border);
-      border-radius: 12px;
-      padding: 1rem 1.2rem;
-      backdrop-filter: blur(10px);
+      border-radius: var(--radius-md);
+      padding: 1.05rem 1.25rem;
+      backdrop-filter: blur(12px);
+      transition: border-color 0.25s, transform 0.25s;
+    }
+
+    .stat-box:hover {
+      border-color: var(--card-hover);
+      transform: translateY(-3px);
     }
 
     .stat-num {
+      font-family: 'JetBrains Mono', monospace;
       font-size: 1.45rem;
       font-weight: 700;
       color: #fff;
     }
 
-    .stat-label {
-      font-size: 0.82rem;
-      color: var(--text-muted);
-    }
+    .stat-label { font-size: 0.82rem; color: var(--text-muted); }
 
     /* Sections */
     section {
-      padding: 4rem 0;
+      padding: 4.1rem 0;
       border-top: 1px solid var(--card-border);
     }
 
     .section-title {
-      font-size: 1.8rem;
+      font-size: 1.85rem;
       font-weight: 700;
       margin-bottom: 0.35rem;
       letter-spacing: -0.02em;
@@ -298,46 +346,40 @@
 
     .reveal {
       opacity: 0;
-      transform: translateY(22px);
-      transition: opacity 0.6s ease, transform 0.6s ease;
+      transform: translateY(24px);
+      transition: opacity 0.65s ease, transform 0.65s ease;
     }
 
-    .reveal.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
 
     /* Skills */
     .skills-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(245px, 1fr));
       gap: 1.25rem;
     }
 
     .skill-card {
       background: var(--card-bg);
       border: 1px solid var(--card-border);
-      border-radius: 12px;
+      border-radius: var(--radius-md);
       padding: 1.35rem;
-      transition: transform 0.25s ease, border-color 0.25s ease;
+      transform-style: preserve-3d;
+      transition: transform 0.22s ease, border-color 0.25s ease, box-shadow 0.25s ease;
     }
 
     .skill-card:hover {
-      transform: translateY(-4px);
       border-color: var(--card-hover);
+      box-shadow: 0 16px 32px rgba(0, 0, 0, 0.35);
     }
 
     .skill-card h3 {
       font-size: 0.98rem;
-      color: var(--accent-soft);
-      margin-bottom: 0.8rem;
+      color: var(--emerald-soft);
+      margin-bottom: 0.85rem;
     }
 
-    .skill-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.45rem;
-    }
+    .skill-tags { display: flex; flex-wrap: wrap; gap: 0.45rem; }
 
     .tag {
       background: var(--tag-bg);
@@ -345,7 +387,7 @@
       padding: 0.26rem 0.62rem;
       border-radius: 6px;
       font-size: 0.78rem;
-      border: 1px solid rgba(94, 234, 212, 0.16);
+      border: 1px solid rgba(110, 231, 183, 0.16);
     }
 
     /* Filters */
@@ -360,7 +402,7 @@
       background: var(--card-bg);
       color: var(--text-muted);
       border: 1px solid var(--card-border);
-      padding: 0.45rem 1rem;
+      padding: 0.46rem 1.05rem;
       border-radius: 9999px;
       font-size: 0.85rem;
       font-weight: 500;
@@ -368,85 +410,68 @@
       transition: all 0.2s ease;
     }
 
-    .filter-btn:hover {
-      color: #fff;
-      border-color: var(--card-hover);
-    }
-
-    .filter-btn.active {
-      background: var(--grad);
-      color: #fff;
-      border-color: transparent;
-    }
+    .filter-btn:hover { color: #fff; border-color: var(--card-hover); }
+    .filter-btn.active { background: var(--grad); color: #fff; border-color: transparent; }
 
     /* Projects */
-    .projects-list {
-      display: flex;
-      flex-direction: column;
-      gap: 1.65rem;
-    }
+    .projects-list { display: flex; flex-direction: column; gap: 1.75rem; }
 
     .project-card {
       background: var(--card-bg);
       border: 1px solid var(--card-border);
-      border-radius: 14px;
-      padding: 1.75rem;
-      backdrop-filter: blur(10px);
+      border-radius: var(--radius-lg);
+      padding: 1.8rem;
+      backdrop-filter: blur(12px);
       transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
     }
 
     .project-card:hover {
       transform: translateY(-3px);
       border-color: var(--card-hover);
-      box-shadow: 0 16px 32px rgba(0, 0, 0, 0.32);
+      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.36);
     }
 
-    .project-card.hidden {
-      display: none;
-    }
+    .project-card.hidden { display: none; }
 
     .project-header {
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
-      margin-bottom: 1rem;
+      margin-bottom: 1.05rem;
       flex-wrap: wrap;
       gap: 0.75rem;
     }
 
-    .project-header h3 {
-      font-size: 1.28rem;
-      color: #fff;
-    }
+    .project-header h3 { font-size: 1.28rem; color: #fff; }
 
-    /* Live Animation Stages inside Projects */
+    /* Animation Stages */
     .anim-stage {
       position: relative;
-      height: 112px;
-      border-radius: 10px;
+      height: 122px;
+      border-radius: var(--radius-md);
       border: 1px solid rgba(148, 163, 184, 0.16);
-      background: linear-gradient(180deg, #0c1426 0%, #090e1a 100%);
+      background: linear-gradient(180deg, #0b1426 0%, #070d19 100%);
       overflow: hidden;
-      margin-bottom: 1.15rem;
+      margin-bottom: 1.2rem;
       display: flex;
       align-items: center;
-      padding: 0 1rem;
+      padding: 0 1.1rem;
     }
 
     .stage-label {
       position: absolute;
       top: 8px;
       right: 10px;
-      font-size: 0.72rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.7rem;
       font-weight: 600;
-      letter-spacing: 0.04em;
       text-transform: uppercase;
-      color: var(--accent-soft);
-      background: rgba(15, 23, 42, 0.85);
-      border: 1px solid rgba(94, 234, 212, 0.25);
-      padding: 0.18rem 0.55rem;
+      color: var(--emerald-soft);
+      background: rgba(6, 10, 19, 0.86);
+      border: 1px solid rgba(110, 231, 183, 0.28);
+      padding: 0.18rem 0.6rem;
       border-radius: 999px;
-      z-index: 3;
+      z-index: 4;
     }
 
     .replay-btn {
@@ -455,87 +480,67 @@
       right: 10px;
       font-size: 0.72rem;
       color: #e2e8f0;
-      background: rgba(30, 41, 59, 0.9);
-      border: 1px solid rgba(148, 163, 184, 0.25);
-      padding: 0.2rem 0.6rem;
+      background: rgba(15, 23, 42, 0.92);
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      padding: 0.22rem 0.65rem;
       border-radius: 6px;
       cursor: pointer;
-      z-index: 3;
+      z-index: 4;
       transition: border-color 0.2s, background 0.2s;
     }
 
-    .replay-btn:hover {
-      border-color: var(--accent-soft);
-      background: rgba(20, 184, 166, 0.2);
-    }
+    .replay-btn:hover { border-color: var(--emerald-soft); background: rgba(16, 185, 129, 0.22); }
 
-    /* 1. CanineAI Vision Scan Animation */
+    /* 1. CanineAI Scanner */
     .scan-beam {
       position: absolute;
       top: 0;
       bottom: 0;
-      width: 64px;
-      background: linear-gradient(90deg, transparent, rgba(20, 184, 166, 0.35), transparent);
-      animation: scanSweep 3.4s ease-in-out infinite;
+      width: 72px;
+      background: linear-gradient(90deg, transparent, rgba(16, 185, 129, 0.36), transparent);
+      animation: scanSweep 3.2s ease-in-out infinite;
     }
 
     @keyframes scanSweep {
-      0% { left: -70px; }
-      50% { left: calc(100% + 10px); }
-      100% { left: -70px; }
+      0% { left: -75px; }
+      50% { left: calc(100% + 12px); }
+      100% { left: -75px; }
     }
 
-    .vision-boxes {
-      display: flex;
-      gap: 0.85rem;
-      align-items: center;
-      z-index: 2;
-    }
+    .vision-boxes { display: flex; gap: 0.85rem; align-items: center; flex-wrap: wrap; z-index: 2; }
 
     .bbox {
-      border: 1.5px dashed var(--accent-soft);
+      border: 1.5px dashed var(--emerald-soft);
       border-radius: 8px;
-      padding: 0.45rem 0.75rem;
-      font-size: 0.78rem;
-      color: #e2e8f0;
-      background: rgba(20, 184, 166, 0.08);
-      animation: boxPulse 2.4s ease-in-out infinite;
+      padding: 0.45rem 0.78rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.76rem;
+      color: #ecfdf5;
+      background: rgba(16, 185, 129, 0.1);
+      animation: boxPulse 2.3s ease-in-out infinite;
     }
 
     .bbox:nth-child(2) {
-      animation-delay: 0.6s;
-      border-color: #a5b4fc;
-      background: rgba(99, 102, 241, 0.12);
+      animation-delay: 0.55s;
+      border-color: var(--violet-soft);
+      background: rgba(139, 92, 246, 0.14);
     }
 
     @keyframes boxPulse {
-      0%, 100% { transform: scale(1); opacity: 0.85; }
+      0%, 100% { transform: scale(1); opacity: 0.88; }
       50% { transform: scale(1.03); opacity: 1; }
     }
 
-    /* 2. Aria Voice Waveform Animation */
-    .wave-wrap {
-      display: flex;
-      align-items: center;
-      gap: 1rem;
-      z-index: 2;
-    }
-
-    .bars {
-      display: flex;
-      align-items: center;
-      gap: 4px;
-      height: 44px;
-    }
-
+    /* 2. Aria Voice Stream */
+    .wave-wrap { display: flex; align-items: center; gap: 1.1rem; z-index: 2; }
+    .bars { display: flex; align-items: center; gap: 4px; height: 46px; }
     .bars span {
       width: 5px;
       height: 14px;
       border-radius: 999px;
       background: var(--grad);
-      animation: eq 1.1s ease-in-out infinite;
+      animation: eq 1.05s ease-in-out infinite;
     }
-
     .bars span:nth-child(2) { animation-delay: 0.12s; }
     .bars span:nth-child(3) { animation-delay: 0.24s; }
     .bars span:nth-child(4) { animation-delay: 0.36s; }
@@ -545,19 +550,24 @@
 
     @keyframes eq {
       0%, 100% { height: 10px; opacity: 0.65; }
-      50% { height: 42px; opacity: 1; }
+      50% { height: 44px; opacity: 1; }
+    }
+    .wave-meta { font-size: 0.85rem; color: #cbd5e1; }
+
+    /* 3. IoT Smart Parking: Running & Parking on Open + Thumbnail Preview */
+    .iot-stage-grid {
+      display: grid;
+      grid-template-columns: 1fr 188px;
+      gap: 0.9rem;
+      width: 100%;
+      align-items: center;
+      z-index: 2;
     }
 
-    .wave-meta {
-      font-size: 0.84rem;
-      color: #cbd5e1;
-    }
-
-    /* 3. IoT Smart Parking: Car ALREADY driving & parking on open */
     .parking-lane {
       position: relative;
       width: 100%;
-      height: 78px;
+      height: 84px;
       border-bottom: 2px dashed rgba(148, 163, 184, 0.35);
       display: flex;
       align-items: flex-end;
@@ -566,71 +576,79 @@
 
     .parking-bay {
       position: absolute;
-      right: 110px;
+      right: 36px;
       bottom: 0;
-      width: 86px;
-      height: 54px;
-      border: 2px solid rgba(94, 234, 212, 0.55);
+      width: 90px;
+      height: 58px;
+      border: 2px solid rgba(110, 231, 183, 0.6);
       border-bottom: none;
-      border-radius: 6px 6px 0 0;
-      background: rgba(20, 184, 166, 0.07);
+      border-radius: 7px 7px 0 0;
+      background: rgba(16, 185, 129, 0.08);
       display: flex;
       align-items: flex-start;
       justify-content: center;
       padding-top: 3px;
+      font-family: 'JetBrains Mono', monospace;
       font-size: 0.66rem;
-      color: var(--accent-soft);
+      color: var(--emerald-soft);
       font-weight: 600;
     }
 
     .sensor-cone {
       position: absolute;
-      right: 132px;
+      right: 59px;
       top: 4px;
       width: 44px;
       height: 26px;
-      background: linear-gradient(180deg, rgba(94, 234, 212, 0.45), transparent);
+      background: linear-gradient(180deg, rgba(110, 231, 183, 0.45), transparent);
       clip-path: polygon(25% 0%, 75% 0%, 100% 100%, 0% 100%);
-      animation: sensorPing 1.6s ease-in-out infinite;
+      animation: sensorPing 1.5s ease-in-out infinite;
     }
 
     @keyframes sensorPing {
       0%, 100% { opacity: 0.35; transform: scaleY(0.9); }
-      50% { opacity: 1; transform: scaleY(1.08); }
+      50% { opacity: 1; transform: scaleY(1.1); }
     }
 
     .iot-car {
       position: relative;
-      width: 78px;
-      height: 34px;
-      z-index: 2;
-      animation: carDriveAndPark var(--car-dur, 4.6s) cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      width: 80px;
+      height: 36px;
+      z-index: 3;
+      animation: carDriveAndPark 4.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
     @keyframes carDriveAndPark {
-      0% {
-        transform: translateX(-110px);
-      }
-      65% {
-        transform: translateX(calc(100% + 420px)) translateY(0);
-      }
-      100% {
-        transform: translateX(calc(100% + 465px)) translateY(-6px);
-      }
+      0% { transform: translateX(-110px); }
+      68% { transform: translateX(calc(100% + 260px)) translateY(0); }
+      100% { transform: translateX(calc(100% + 305px)) translateY(-6px); }
     }
 
     .car-wheel {
-      animation: spinWheel 0.45s linear infinite;
+      animation: spinWheel 0.4s linear infinite;
       transform-box: fill-box;
       transform-origin: center;
     }
 
-    .iot-car.parked .car-wheel {
-      animation-play-state: paused;
+    .iot-car.parked .car-wheel { animation-play-state: paused; }
+
+    @keyframes spinWheel { to { transform: rotate(360deg); } }
+
+    .iot-thumb {
+      width: 100%;
+      height: 92px;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid rgba(110, 231, 183, 0.28);
+      cursor: zoom-in;
+      background: #0f172a;
     }
 
-    @keyframes spinWheel {
-      to { transform: rotate(360deg); }
+    .iot-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
     }
 
     .project-bullets {
@@ -652,7 +670,7 @@
       content: '▹';
       position: absolute;
       left: 0;
-      color: var(--accent-soft);
+      color: var(--emerald-soft);
       font-weight: 700;
     }
 
@@ -666,22 +684,19 @@
     .gallery-card {
       background: var(--card-bg);
       border: 1px solid var(--card-border);
-      border-radius: 12px;
+      border-radius: var(--radius-md);
       overflow: hidden;
       display: flex;
       flex-direction: column;
       transition: transform 0.25s ease, border-color 0.25s ease;
     }
 
-    .gallery-card:hover {
-      transform: translateY(-4px);
-      border-color: var(--card-hover);
-    }
+    .gallery-card:hover { transform: translateY(-4px); border-color: var(--card-hover); }
 
     .gallery-img-container {
       width: 100%;
-      height: 210px;
-      background: #10192e;
+      height: 215px;
+      background: #0f172a;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -696,51 +711,23 @@
       transition: transform 0.4s ease;
     }
 
-    .gallery-card:hover .gallery-img-container img {
-      transform: scale(1.04);
-    }
+    .gallery-card:hover .gallery-img-container img { transform: scale(1.04); }
 
-    .gallery-placeholder {
-      color: var(--text-muted);
-      font-size: 0.85rem;
-      text-align: center;
-      padding: 1rem;
-    }
+    .gallery-placeholder { color: var(--text-muted); font-size: 0.85rem; text-align: center; padding: 1rem; }
 
-    .gallery-info {
-      padding: 1.25rem;
-      display: flex;
-      flex-direction: column;
-      gap: 0.5rem;
-      flex-grow: 1;
-    }
-
-    .gallery-info h4 {
-      font-size: 1.05rem;
-      color: #fff;
-    }
-
-    .gallery-info p {
-      font-size: 0.86rem;
-      color: var(--text-muted);
-      margin-bottom: 0.5rem;
-    }
-
-    .gallery-info .btn {
-      align-self: flex-start;
-      margin-top: auto;
-    }
+    .gallery-info { padding: 1.25rem; display: flex; flex-direction: column; gap: 0.5rem; flex-grow: 1; }
+    .gallery-info h4 { font-size: 1.05rem; color: #fff; }
+    .gallery-info p { font-size: 0.86rem; color: var(--text-muted); margin-bottom: 0.5rem; }
+    .gallery-info .btn { align-self: flex-start; margin-top: auto; }
 
     /* Timeline */
     .timeline-item {
-      padding: 0.2rem 0 1.5rem 1.5rem;
+      padding: 0.2/rem 0 1.5rem 1.5rem;
       border-left: 2px solid var(--card-border);
       position: relative;
     }
 
-    .timeline-item:last-child {
-      padding-bottom: 0.2rem;
-    }
+    .timeline-item:last-child { padding-bottom: 0.2rem; }
 
     .timeline-item::before {
       content: '';
@@ -753,22 +740,15 @@
       background: var(--grad);
     }
 
-    .timeline-item h4 {
-      font-size: 1.06rem;
-      color: #fff;
-    }
-
-    .timeline-item .institution {
-      color: var(--text-muted);
-      font-size: 0.9rem;
-    }
+    .timeline-item h4 { font-size: 1.06rem; color: #fff; }
+    .timeline-item .institution { color: var(--text-muted); font-size: 0.9rem; }
 
     /* Lightbox, Toast, Back-to-top */
     .lightbox {
       position: fixed;
       inset: 0;
-      z-index: 200;
-      background: rgba(5, 8, 16, 0.9);
+      z-index: 300;
+      background: rgba(4, 7, 14, 0.92);
       backdrop-filter: blur(8px);
       display: none;
       align-items: center;
@@ -777,13 +757,7 @@
     }
 
     .lightbox.open { display: flex; }
-
-    .lightbox img {
-      max-width: 92vw;
-      max-height: 85vh;
-      border-radius: 10px;
-      border: 1px solid var(--card-border);
-    }
+    .lightbox img { max-width: 92vw; max-height: 85vh; border-radius: 12px; border: 1px solid var(--card-border); }
 
     .lightbox-close {
       position: absolute;
@@ -804,22 +778,19 @@
       bottom: 24px;
       left: 50%;
       transform: translateX(-50%) translateY(20px);
-      background: #1e293b;
+      background: #0f172a;
       color: #fff;
-      border: 1px solid rgba(94, 234, 212, 0.4);
+      border: 1px solid rgba(110, 231, 183, 0.45);
       padding: 0.65rem 1.25rem;
       border-radius: 8px;
       font-size: 0.88rem;
       opacity: 0;
       pointer-events: none;
       transition: opacity 0.25s, transform 0.25s;
-      z-index: 300;
+      z-index: 350;
     }
 
-    .toast.show {
-      opacity: 1;
-      transform: translateX(-50%) translateY(0);
-    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
     #backToTop {
       position: fixed;
@@ -836,13 +807,10 @@
       opacity: 0;
       pointer-events: none;
       transition: opacity 0.25s, transform 0.25s;
-      z-index: 150;
+      z-index: 160;
     }
 
-    #backToTop.show {
-      opacity: 1;
-      pointer-events: auto;
-    }
+    #backToTop.show { opacity: 1; pointer-events: auto; }
 
     footer {
       border-top: 1px solid var(--card-border);
@@ -860,24 +828,28 @@
         top: 100%;
         left: 0;
         right: 0;
-        background: rgba(10, 15, 28, 0.97);
+        background: rgba(6, 10, 19, 0.98);
         border-bottom: 1px solid var(--card-border);
         flex-direction: column;
         padding: 1rem 1.5rem;
         gap: 1rem;
       }
       .nav-links.open { display: flex; }
-      .parking-bay { right: 48px; width: 78px; }
-      .sensor-cone { right: 68px; }
+      .iot-stage-grid { grid-template-columns: 1fr; }
+      .iot-thumb { display: none; }
       @keyframes carDriveAndPark {
         0% { transform: translateX(-90px); }
-        65% { transform: translateX(calc(100% + 140px)) translateY(0); }
-        100% { transform: translateX(calc(100% + 175px)) translateY(-6px); }
+        68% { transform: translateX(calc(100% + 120px)) translateY(0); }
+        100% { transform: translateX(calc(100% + 155px)) translateY(-6px); }
       }
     }
   </style>
 </head>
 <body>
+
+  <div class="scroll-progress" id="scrollProgress"></div>
+  <div class="ambient-orb orb-1"></div>
+  <div class="ambient-orb orb-2"></div>
 
   <div class="nav-wrapper">
     <nav>
@@ -912,11 +884,11 @@
 
       <div class="stats-strip">
         <div class="stat-box">
-          <div class="stat-num">120+</div>
+          <div class="stat-num" data-target="120">0+</div>
           <div class="stat-label">Breeds Classified (CanineAI)</div>
         </div>
         <div class="stat-box">
-          <div class="stat-num">3</div>
+          <div class="stat-num" data-target="3">0</div>
           <div class="stat-label">End-to-End Flagship Builds</div>
         </div>
         <div class="stat-box">
@@ -935,7 +907,7 @@
       <h2 class="section-title">Technical Expertise</h2>
       <p class="section-subtitle">Core engineering, modeling, and software development stack</p>
       <div class="skills-grid">
-        <div class="skill-card">
+        <div class="skill-card" data-tilt>
           <h3>Core Domains</h3>
           <div class="skill-tags">
             <span class="tag">Machine Learning</span>
@@ -947,7 +919,7 @@
             <span class="tag">Agent Development</span>
           </div>
         </div>
-        <div class="skill-card">
+        <div class="skill-card" data-tilt>
           <h3>Languages &amp; Web</h3>
           <div class="skill-tags">
             <span class="tag">Python</span>
@@ -961,14 +933,14 @@
             <span class="tag">FastAPI</span>
           </div>
         </div>
-        <div class="skill-card">
+        <div class="skill-card" data-tilt>
           <h3>Databases &amp; Cloud</h3>
           <div class="skill-tags">
             <span class="tag">MySQL</span>
             <span class="tag">MongoDB</span>
           </div>
         </div>
-        <div class="skill-card">
+        <div class="skill-card" data-tilt>
           <h3>Software Engineering</h3>
           <div class="skill-tags">
             <span class="tag">Agile / SDLC</span>
@@ -993,7 +965,52 @@
       </div>
 
       <div class="projects-list">
-        <!-- Project 1: CanineAI -->
+        <!-- Project 1: IoT Smart Parking -->
+        <div class="project-card" data-category="iot" id="iotProjectCard">
+          <div class="project-header">
+            <h3>IoT Smart Car Parking System</h3>
+            <div class="skill-tags">
+              <span class="tag">IoT / Embedded</span>
+              <span class="tag">ESP32 / Arduino</span>
+              <span class="tag">Ultrasonic Sensors</span>
+              <span class="tag">Web Dashboard</span>
+            </div>
+          </div>
+
+          <div class="anim-stage">
+            <span class="stage-label" id="iotStatus">Auto-Parking Active</span>
+            <button type="button" class="replay-btn" id="replayCarBtn">↻ Replay</button>
+            <div class="iot-stage-grid" style="grid-template-columns: 1fr;">
+              <div class="parking-lane">
+                <div class="sensor-cone"></div>
+                <div class="parking-bay">SLOT A4</div>
+                <svg class="iot-car" id="iotCar" viewBox="0 0 120 52" aria-label="Animated smart parking car">
+                  <rect x="8" y="18" width="104" height="22" rx="7" fill="#10b981" />
+                  <path d="M28 18 L40 6 L78 6 L92 18 Z" fill="#8b5cf6" />
+                  <rect x="43" y="9" width="32" height="9" rx="3" fill="#ecfdf5" opacity="0.88" />
+                  <circle cx="110" cy="28" r="4" fill="#fef08a" />
+                  <g class="car-wheel">
+                    <circle cx="32" cy="40" r="9" fill="#0f172a" stroke="#cbd5e1" stroke-width="2.5" />
+                    <line x1="32" y1="33" x2="32" y2="47" stroke="#94a3b8" stroke-width="2" />
+                  </g>
+                  <g class="car-wheel">
+                    <circle cx="88" cy="40" r="9" fill="#0f172a" stroke="#cbd5e1" stroke-width="2.5" />
+                    <line x1="88" y1="33" x2="88" y2="47" stroke="#94a3b8" stroke-width="2" />
+                  </g>
+                </svg>
+              </div>
+            </div>
+          </div>
+
+          <ul class="project-bullets">
+            <li>Designed and built an IoT-based smart parking system to tackle urban parking bottlenecks through automated real-time monitoring.</li>
+            <li>Deployed ultrasonic and infrared sensors with Arduino/ESP32 microcontrollers at parking slots for real-time vehicle presence detection.</li>
+            <li>Built a live web and mobile dashboard giving drivers instant slot availability and administrators facility utilization analytics.</li>
+            <li>Cut driver search time and reduced in-lot congestion by automating occupancy detection and alerting across the entire facility.</li>
+          </ul>
+        </div>
+
+        <!-- Project 2: CanineAI -->
         <div class="project-card" data-category="cv">
           <div class="project-header">
             <h3>CanineAI: AI-Powered Dog Breed Detection &amp; Care Intelligence</h3>
@@ -1025,7 +1042,7 @@
           </ul>
         </div>
 
-        <!-- Project 2: Aria Voice Agent -->
+        <!-- Project 3: Aria Voice Agent -->
         <div class="project-card" data-category="voice">
           <div class="project-header">
             <h3>Aria — Aura Skincare Support (AI Voice Agent)</h3>
@@ -1059,49 +1076,6 @@
             <a href="https://shubham033333.github.io/portfolio/" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Launch Live Demo ↗</a>
           </div>
         </div>
-
-        <!-- Project 3: IoT Smart Parking (Running on open) -->
-        <div class="project-card" data-category="iot" id="iotProjectCard">
-          <div class="project-header">
-            <h3>IoT Smart Car Parking System</h3>
-            <div class="skill-tags">
-              <span class="tag">IoT / Embedded</span>
-              <span class="tag">ESP32 / Arduino</span>
-              <span class="tag">Ultrasonic Sensors</span>
-              <span class="tag">Web Dashboard</span>
-            </div>
-          </div>
-
-          <div class="anim-stage">
-            <span class="stage-label" id="iotStatus">Auto-Parking Active</span>
-            <button type="button" class="replay-btn" id="replayCarBtn">↻ Replay</button>
-            <div class="parking-lane">
-              <div class="sensor-cone"></div>
-              <div class="parking-bay">SLOT A1</div>
-              <svg class="iot-car" id="iotCar" viewBox="0 0 120 52" aria-label="Animated smart parking car">
-                <rect x="8" y="18" width="104" height="22" rx="7" fill="#14b8a6" />
-                <path d="M28 18 L40 6 L78 6 L92 18 Z" fill="#6366f1" />
-                <rect x="43" y="9" width="32" height="9" rx="3" fill="#e2e8f0" opacity="0.85" />
-                <circle cx="110" cy="28" r="4" fill="#fef08a" />
-                <g class="car-wheel">
-                  <circle cx="32" cy="40" r="9" fill="#0f172a" stroke="#cbd5e1" stroke-width="2.5" />
-                  <line x1="32" y1="33" x2="32" y2="47" stroke="#94a3b8" stroke-width="2" />
-                </g>
-                <g class="car-wheel">
-                  <circle cx="88" cy="40" r="9" fill="#0f172a" stroke="#cbd5e1" stroke-width="2.5" />
-                  <line x1="88" y1="33" x2="88" y2="47" stroke="#94a3b8" stroke-width="2" />
-                </g>
-              </svg>
-            </div>
-          </div>
-
-          <ul class="project-bullets">
-            <li>Designed and built an IoT-based smart parking system to tackle urban parking bottlenecks through automated real-time monitoring.</li>
-            <li>Deployed ultrasonic and infrared sensors with Arduino/ESP32 microcontrollers at parking slots for real-time vehicle presence detection.</li>
-            <li>Built a live web and mobile dashboard giving drivers instant slot availability and administrators facility utilization analytics.</li>
-            <li>Cut driver search time and reduced in-lot congestion by automating occupancy detection and alerting across the entire facility.</li>
-          </ul>
-        </div>
       </div>
     </section>
 
@@ -1112,23 +1086,23 @@
       <div class="gallery-grid">
         <div class="gallery-card">
           <div class="gallery-img-container" data-lightbox>
+            <img src="iot-circuit.png.png" alt="IoT Parking Hardware Setup" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+            <div class="gallery-placeholder" style="display:none;">[Add Photo: ESP32 / Arduino Sensor Prototype]</div>
+          </div>
+          <div class="gallery-info">
+            <h4>IoT Car Parking System</h4>
+            <p>ESP32 smart parking prototype with ultrasonic distance sensors, LED bay indicators, and occupancy telemetry.</p>
+          </div>
+        </div>
+
+        <div class="gallery-card">
+          <div class="gallery-img-container" data-lightbox>
             <img src="WhatsApp Image 2026-09-08 at 6.49.07 PM.jpeg" alt="CanineAI Streamlit Dashboard" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
             <div class="gallery-placeholder" style="display:none;">[Add Photo: CanineAI Streamlit UI]</div>
           </div>
           <div class="gallery-info">
             <h4>CanineAI Detection Interface</h4>
             <p>User-facing Streamlit dashboard displaying bounding-box detection, breed probability scores, and health reports.</p>
-          </div>
-        </div>
-
-        <div class="gallery-card">
-          <div class="gallery-img-container" data-lightbox>
-            <img src="images/iot-circuit.png" alt="IoT Parking Hardware Setup" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
-            <div class="gallery-placeholder" style="display:none;">[Add Photo: ESP32 / Arduino Sensor Prototype]</div>
-          </div>
-          <div class="gallery-info">
-            <h4>IoT Car Parking System</h4>
-            <p>Physical prototype showing ESP32/Arduino integration with ultrasonic sensor slot detectors.</p>
           </div>
         </div>
 
@@ -1216,6 +1190,32 @@
     }
     typeLoop();
 
+    // Animated Counters
+    document.querySelectorAll('.stat-num[data-target]').forEach(el => {
+      const target = Number(el.dataset.target);
+      const suffix = el.textContent.includes('+') ? '+' : '';
+      let current = 0;
+      const step = Math.max(1, Math.ceil(target / 30));
+      const timer = setInterval(() => {
+        current = Math.min(target, current + step);
+        el.textContent = `${current}${suffix}`;
+        if (current >= target) clearInterval(timer);
+      }, 32);
+    });
+
+    // Subtle 3D Tilt on Skill Cards
+    document.querySelectorAll('[data-tilt]').forEach(card => {
+      card.addEventListener('mousemove', (e) => {
+        const rect = card.getBoundingClientRect();
+        const x = (e.clientX - rect.left) / rect.width - 0.5;
+        const y = (e.clientY - rect.top) / rect.height - 0.5;
+        card.style.transform = `perspective(700px) rotateX(${(-y * 7).toFixed(2)}deg) rotateY(${(x * 7).toFixed(2)}deg) translateY(-3px)`;
+      });
+      card.addEventListener('mouseleave', () => {
+        card.style.transform = '';
+      });
+    });
+
     // IoT Car Auto-Park & Replay
     const iotCar = document.getElementById('iotCar');
     const iotStatus = document.getElementById('iotStatus');
@@ -1230,8 +1230,8 @@
       clearTimeout(window._parkTimer);
       window._parkTimer = setTimeout(() => {
         iotCar.classList.add('parked');
-        iotStatus.textContent = 'Slot A1 Occupied';
-      }, 4600);
+        iotStatus.textContent = 'Slot A4 Occupied';
+      }, 4400);
     }
     runParkingAnimation();
     replayCarBtn.addEventListener('click', runParkingAnimation);
@@ -1266,13 +1266,18 @@
     }, { threshold: 0.12 });
     document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
 
-    // Active Nav & Back to Top
+    // Scroll Progress, Active Nav & Back to Top
     const sections = document.querySelectorAll('header[id], section[id]');
     const navItems = document.querySelectorAll('.nav-links a');
     const backToTop = document.getElementById('backToTop');
+    const scrollProgress = document.getElementById('scrollProgress');
 
     window.addEventListener('scroll', () => {
+      const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = maxScroll > 0 ? (window.scrollY / maxScroll) * 100 : 0;
+      scrollProgress.style.width = `${pct}%`;
       backToTop.classList.toggle('show', window.scrollY > 400);
+
       let currentId = '';
       sections.forEach(sec => {
         if (window.scrollY >= sec.offsetTop - 120) currentId = sec.id;
